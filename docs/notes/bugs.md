@@ -18,6 +18,13 @@ Use bullet lists for simplicity. Older entries can be manually removed when they
 
 <!-- Add new bug entries below this line -->
 
+- **2026-11-28 — Reversed cards showed no "Reversed" caption on a saved reading (fixed 2026-11-28)**
+  - Symptom: on `/user/readings/[id]` a reversed card was drawn upside down but the word "Reversed" was missing under its name. The live Tree of Life and Relationship spreads had the same gap; live row spreads were fine.
+  - Cause: `TarotCard` rendered the caption only when `!small`, and every saved-reading layout plus the two live grid layouts draw small cards. The guard was restored on purpose on 2026-08-28 because `InterpretationDisplay` then showed an orientation pill per card; `68262d9` (2026-09-03, single-narrative interpreter) removed the pill and left the rotation as the only visible cue. The orientation data was correct throughout.
+  - Fix: the caption shows at every size (`text-[9px] sm:text-xs` on small cards) and reads `Reversed`, without parentheses. New `showReversedLabel` prop, false only in `CardMeaningBody`, whose dialog title already says "(Reversed)".
+  - Prevention: `SpreadCardSelect.markup.test.tsx` asserts one caption per reversed card for the row, Tree of Life and Relationship layouts; `SpreadCardMeaningModal.test.tsx` asserts the dialog card does not repeat it. When removing a UI cue, check for guards elsewhere that existed only to avoid duplicating it.
+
+
 - **2026-11-23 — Logged-in menu on `/reading`, but Save fails and no login is offered (fixed 2026-11-26)**
   - Symptom: after about an hour the ☥ menu still showed Profile/Readings, a reading could be laid out, but Save answered "You must be logged in to request an interpretation." in red; the Oracle button stayed disabled with "Save the reading first". Nothing offered a login until a `/user/*` click redirected.
   - Cause: the access cookie's `maxAge` equals the token lifetime, so it vanishes at expiry while the refresh cookie stays. `/reading` was outside the proxy matcher, so the root layout's `getCurrentUser()` refreshed during the render. The backend consumed the single-use refresh token; Next throws on `cookies().set()` in a render, so the browser never received the rotated pair. The page rendered logged in with an in-memory token. The Save action replayed the consumed token 10 s+ later, which revoked the whole family (ADR-016). `createReading` also dropped `authenticatedFetch`'s `unauthenticated` flag, and `TarotGame` only ever set `isLoggedIn` to true, so the existing login modal was unreachable.

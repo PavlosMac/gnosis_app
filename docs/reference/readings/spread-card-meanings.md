@@ -28,6 +28,9 @@ The dialog is open to visitors; the server action `getSpreadCardMeaning`
   `onSelect({ card, reversed, position })`. Inside the button the face is built from `span`s
   (a button may only hold phrasing content); without `onSelect` it is the plain `div`/`h3`
   card. The accessible name is `About {name}`, plus ` (reversed)` for a reversed card.
+- **Reversed caption.** A reversed card turns its image and shows `Reversed` (no parentheses) under its
+  name at every size, in the live spread and the saved one. `showReversedLabel={false}` drops
+  the caption only; `CardMeaningBody` passes it because the dialog title already says so.
 - **One stable handler per spread.** Every card in a layout shares the same `onSelect`
   function and passes its own `position` back, so `React.memo` on `TarotCard` still holds.
   `KabbalahLayout` wraps it (`useCallback`) to hand back the spread's own position string
@@ -53,5 +56,5 @@ The dialog is open to visitors; the server action `getSpreadCardMeaning`
 ## Tests
 
 `components/__tests__/SpreadCardSelect.markup.test.tsx` (buttons, phrasing-only markup,
-reversed label), `SpreadCardSelect.payload.test.tsx` (what each layout reports on click),
+reversed label and caption), `SpreadCardSelect.payload.test.tsx` (what each layout reports on click),
 `SpreadCardMeaningModal.test.tsx`, `app/reading/__tests__/getSpreadCardMeaning.test.ts`.

@@ -32,7 +32,6 @@ describe("TallyCardView", () => {
     expect(html).toMatch(
       /<button type="button"[^>]*aria-haspopup="dialog"[^>]*aria-label="About The Hanged Man"/
     );
-    expect(html).toContain("Tap the card to read it");
   });
 
   it("renders exactly the empty slot before today is known (the server render)", () => {

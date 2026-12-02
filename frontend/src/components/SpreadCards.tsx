@@ -144,6 +144,12 @@ const SpreadCards: React.FC<SpreadCardsProps> = ({ cardVisuals, onCardSelect }) 
         const card = placed.find((p) => p.position === position)?.card;
         return (
           <div key={position} className="flex flex-col items-center gap-2">
+            <span
+              className="text-xs text-[#e6d5b8]/60 text-center"
+              style={{ fontFamily: "'Cinzel', serif" }}
+            >
+              {position}
+            </span>
             {visual && card && (
               <TarotCard
                 card={card}
@@ -153,12 +159,6 @@ const SpreadCards: React.FC<SpreadCardsProps> = ({ cardVisuals, onCardSelect }) 
                 onSelect={handleSelect}
               />
             )}
-            <span
-              className="text-xs text-[#e6d5b8]/60 text-center"
-              style={{ fontFamily: "'Cinzel', serif" }}
-            >
-              {position}
-            </span>
           </div>
         );
       })}

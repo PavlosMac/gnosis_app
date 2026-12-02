@@ -22,7 +22,7 @@ interface RelationshipLayoutProps {
  * between pillars or between rows — a missing card leaves an empty cell in its
  * own row rather than pulling the ones below it up. One flat grid holds all
  * nine cells in row order, so rows stay aligned even when a label wraps or a
- * "(Reversed)" caption appears in only one pillar. The grid stays 3-wide on
+ * "Reversed" caption appears in only one pillar. The grid stays 3-wide on
  * every breakpoint — small cards are 80px below `sm:`, so three fit across a
  * 320px phone. Meanings are omitted (as in KabbalahLayout): nine of them
  * would bury the spread.

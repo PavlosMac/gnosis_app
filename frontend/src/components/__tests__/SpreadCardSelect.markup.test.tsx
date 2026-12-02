@@ -125,6 +125,32 @@ describe("the saved spread", () => {
     expect(buttons(renderToStaticMarkup(<SpreadCards cardVisuals={visuals} />))).toHaveLength(0);
   });
 
+  it.each(["Past, Present, Future", "Tree of Life", "Relationship Reading"])(
+    "captions only the reversed card of %s",
+    (spread) => {
+      const [first, ...rest] = positionsOf(spread);
+      const visuals = Object.fromEntries([
+        [first, { ...visual("The Fool"), reversed: true }],
+        ...rest.map((p) => [p, visual("Justice")]),
+      ]);
+
+      const html = renderToStaticMarkup(<SpreadCards cardVisuals={visuals} onCardSelect={noop} />);
+
+      expect(html.match(/>Reversed</g)).toHaveLength(1);
+      expect(html).not.toContain("(Reversed)");
+    }
+  );
+
+  // A reversed card is one caption taller; a label below it would sit lower than its neighbours'
+  it("puts each position name of the default row above its card", () => {
+    const html = renderToStaticMarkup(
+      <SpreadCards cardVisuals={{ Past: { ...visual("The Fool"), reversed: true } }} onCardSelect={noop} />
+    );
+
+    expect(html.indexOf(">Past<")).toBeGreaterThan(-1);
+    expect(html.indexOf(">Past<")).toBeLessThan(html.indexOf("<button"));
+  });
+
   it("never makes a saved significator chart clickable", () => {
     const html = renderToStaticMarkup(
       <SpreadCards

@@ -40,6 +40,9 @@ interface TarotCardProps {
   card: TarotCardData;
   showMeaning?: boolean;
   small?: boolean;
+  /** Set false where the surroundings already say the card is reversed (the meaning
+      dialog's title does); the image still turns */
+  showReversedLabel?: boolean;
   /** The card's position in its spread; reported back to `onSelect` */
   position?: string;
   /** When given, the whole card is a button that reports the card, its orientation and
@@ -47,7 +50,7 @@ interface TarotCardProps {
   onSelect?: SpreadCardSelectHandler;
 }
 
-const TarotCard: React.FC<TarotCardProps> = React.memo(({ card, showMeaning = true, small = false, position, onSelect }) => {
+const TarotCard: React.FC<TarotCardProps> = React.memo(({ card, showMeaning = true, small = false, showReversedLabel = true, position, onSelect }) => {
   // A button may only hold phrasing content, so the clickable face is built from spans
   const Box = onSelect ? 'span' : 'div';
   const Title = onSelect ? 'span' : 'h3';
@@ -96,10 +99,10 @@ const TarotCard: React.FC<TarotCardProps> = React.memo(({ card, showMeaning = tr
             style={{ fontFamily: "'Cinzel', serif", textShadow: '0 0 10px rgba(212,175,55,0.3)' }}>
           {card.name}
         </Title>
-        {!small && card.reversed && (
-          <Text className="block text-center text-[#d4af37]/80 text-xs"
+        {showReversedLabel && card.reversed && (
+          <Text className={`block text-center text-[#d4af37]/80 ${small ? 'text-[9px] sm:text-xs' : 'text-xs'}`}
              style={{ fontFamily: "'Cinzel', serif" }}>
-            (Reversed)
+            Reversed
           </Text>
         )}
 

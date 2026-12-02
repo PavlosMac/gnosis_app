@@ -84,7 +84,7 @@ interface CardMeaningBodyProps<T> {
 export const CardMeaningBody = <T,>({ card, state, paragraphs }: CardMeaningBodyProps<T>) => (
   <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8 px-6 py-6">
     <div className="shrink-0">
-      <TarotCard card={card} small showMeaning={false} />
+      <TarotCard card={card} small showMeaning={false} showReversedLabel={false} />
     </div>
 
     <div className="flex-1 min-w-0 w-full">

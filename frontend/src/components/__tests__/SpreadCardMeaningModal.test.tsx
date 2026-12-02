@@ -91,6 +91,8 @@ describe("the spread card body", () => {
 
     expect((html.match(/<p/g) ?? []).length).toBe(3);
     expect(html.indexOf("Clear judgment.")).toBeLessThan(html.indexOf("Her shadow is coldness."));
+    // No labels on the paragraphs, and no "Reversed" caption under the card: the dialog
+    // title already says it
     expect(html).not.toMatch(/>\s*(Upright|Reversed|Shadow)\s*</);
     expect(html).toContain('alt="Queen of Swords"');
     expect(html).toContain("rotate-180");
